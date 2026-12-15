@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>AWS Cloud HRM - Quản Lý Nhân Viên & Giờ Làm</title>
+  <link rel="stylesheet" href="style.css?v=3">
+</head>
+<body>
+
+  <!-- MÀN HÌNH 1: ĐĂNG NHẬP -->
+  <div id="login-screen" class="login-wrapper">
+    <div class="login-box">
+      <div class="brand-badge">☁️ AWS CLOUD HRM</div>
+      <h2>Đăng Nhập Hệ Thống</h2>
+      <p class="login-subtitle">Quản lý xếp lịch làm việc</p>
+
+      <label class="input-label">Tài khoản / Mã nhân viên</label>
+      <input id="login-user" class="full-width" placeholder="Nhập tài khoản hoặc Mã NV...">
+
+      <label class="input-label">Mật khẩu</label>
+      <input id="login-pass" class="full-width" type="password" placeholder="Nhập mật khẩu (nếu có)...">
+
+      <button class="full-width btn-primary-lg" onclick="handleLogin()">Đăng Nhập Vào Hệ Thống →</button>
+    </div>
+  </div>
+
+  <!-- MÀN HÌNH 2: DASHBOARD CHÍNH -->
+  <div id="app-screen" class="dashboard-layout hidden">
+    
+    <!-- CỘT TRÁI: SIDEBAR MENU -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <span class="cloud-icon">☁️</span>
+        <div>
+          <div class="brand-title">CloudHRM</div>
+          <div class="brand-sub">Shift & 28h Tracker</div>
+        </div>
+      </div>
+
+      <div class="user-profile-card">
+        <div class="avatar-circle">👤</div>
+        <div>
+          <div id="user-display" class="user-name"></div>
+          <div id="role-display" class="role-badge"></div>
+        </div>
+      </div>
+
+      <!-- MENU QUẢN LÝ & HỖ TRỢ QUẢN LÝ -->
+      <nav id="admin-nav" class="sidebar-nav hidden">
+        <button id="nav-btn-emp" class="nav-btn active" onclick="switchTab('tab-employees', this)">👥 Quản Lý Nhân Viên</button>
+        <button id="nav-btn-schedule" class="nav-btn" onclick="switchTab('tab-schedule', this)">➕ Xếp Lịch Làm</button>
+        <button id="nav-btn-view" class="nav-btn" onclick="switchTab('tab-view-shifts', this)">🗓️ Xem Lịch Đã Xếp</button>
+        <button id="nav-btn-attendance" class="nav-btn" onclick="switchTab('tab-attendance', this)">⏱️ Lịch Sử Chấm Công</button>
+        <button id="nav-btn-my-schedule" class="nav-btn" onclick="switchTab('tab-emp-schedule', this)">📅 Lịch Làm Của Tôi</button>
+      </nav>
+
+      <!-- MENU NHÂN VIÊN -->
+      <nav id="emp-nav" class="sidebar-nav hidden">
+        <button class="nav-btn active" onclick="switchTab('tab-emp-checkin', this)">⏱️ Chấm Công & Giờ Làm</button>
+        <button class="nav-btn" onclick="switchTab('tab-emp-schedule', this)">📅 Lịch Làm Việc Của Tôi</button>
+      </nav>
+
+      <button class="btn-logout" onclick="logout()">🚪 Đăng Xuất</button>
+    </aside>
+
+    <!-- CỘT PHẢI: NỘI DUNG CHÍNH -->
+    <main class="main-content">
+      <!-- TRANG 1 (ADMIN & HỖ TRỢ QUẢN LÝ): QUẢN LÝ NHÂN VIÊN -->
+      <div id="tab-employees" class="tab-content hidden">
+        <div class="page-header">
+          <h2>Quản Lý Hồ Sơ Nhân Viên</h2>
+        </div>
+              <datalist id="extended-hours">
+        <option value="06:00"><option value="07:00"><option value="08:00"><option value="09:00">
+        <option value="10:00"><option value="11:00"><option value="12:00"><option value="13:00">
+        <option value="14:00"><option value="15:00"><option value="16:00"><option value="17:00">
+        <option value="18:00"><option value="19:00"><option value="20:00"><option value="21:00">
+        <option value="22:00"><option value="23:00"><option value="24:00"><option value="25:00">
+        <option value="26:00"><option value="27:00"><option value="28:00">
+      </datalist>
+
+
+        <div class="kpi-card">
+          <div class="kpi-icon">👥</div>
+          <div>
+            <div class="kpi-label">Tổng số nhân sự đang quản lý</div>
+            <div class="kpi-value"><span id="total-emp-count">0</span> <small>nhân viên</small></div>
+          </div>
+        </div>
+
+        <div id="add-emp-box" class="box">
+          <h3>➕ Thêm Nhân Viên Mới</h3>
+          <div class="form-grid">
+            <input id="emp-id" placeholder="Mã NV (VD: 2000)">
+            <input id="name" placeholder="Họ và tên nhân viên">
+            <input id="dept" placeholder="Vị trí/chức năng công việc (Kho, đèn, tầng 2...)">
+            <input id="role" list="role-suggestions" placeholder="Chọn hoặc nhập chức vụ...">
+            <datalist id="role-suggestions">
+              <option value="Quản lý tổng">
+              <option value="Rida">
+              <option value="Phó Rida">
+              <option value="Hỗ trợ quản lý">
+              <option value="Nhân viên">
+            </datalist>
+          </div>
+          <button onclick="addEmployee()" style="margin-top:10px;">+ Lưu Nhân Viên Mới</button>
+        </div>
+
+        <div class="box">
+          <h3>🔍 Tra Cứu, Chỉnh Sửa & Xóa Nhân Viên</h3>
+          <div class="search-bar-row">
+            <input id="manage-emp-search" placeholder="Nhập Mã NV hoặc Tên nhân viên cần tìm..." onkeyup="if(event.key==='Enter') searchEmployeeToManage()">
+            <button onclick="searchEmployeeToManage()">Tìm Kiếm</button>
+          </div>
+
+          <div id="manage-emp-result"></div>
+
+          <div id="edit-emp-box" class="edit-drawer hidden">
+            <h4>✏️ Chỉnh Sửa Thông Tin: <code id="edit-emp-id-display"></code></h4>
+            <input type="hidden" id="edit-emp-id">
+            <div class="form-grid">
+              <input id="edit-emp-name" placeholder="Tên nhân viên">
+              <input id="edit-emp-dept" placeholder="Vị trí/chức năng công việc">
+              <input id="edit-emp-role" list="role-suggestions" placeholder="Chức vụ">
+            </div>
+            <div style="margin-top:10px;">
+              <button onclick="saveEditEmployee()">Lưu Thay Đổi</button>
+              <button class="btn-secondary" onclick="cancelEditEmployee()">Hủy</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+           <!-- TRANG 2 (ADMIN): XẾP LỊCH LÀM -->
+      <div id="tab-schedule" class="tab-content hidden">
+        <div class="page-header">
+          <h2>Xếp Lịch Làm Việc Hàng Tuần</h2>
+        </div>
+
+        <div class="box">
+          <h3>📅 Phân Ca Linh Hoạt Theo Nhân Viên</h3>
+          <div class="schedule-controls">
+            <input id="emp-search" placeholder="🔍 Lọc tên hoặc Mã NV..." oninput="filterEmployeeOptions()">
+            <select id="schedule-emp-select" onchange="renderSelectedEmployeeSchedule()"></select>
+            <input id="schedule-date" type="date">
+            <label class="time-label">Từ <select id="schedule-start" class="time-select" onchange="autoSuggestBreak()"></select></label>
+            <label class="time-label">Đến <select id="schedule-end" class="time-select" onchange="autoSuggestBreak()"></select></label>
+            <label class="time-label">Nghỉ
+              <select id="schedule-break">
+                <option value="0">0p</option>
+                <option value="15">15p</option>
+                <option value="30">30p</option>
+                <option value="45">45p</option>
+                <option value="60" selected>60p</option>
+                <option value="90">90p</option>
+              </select>
+            </label>
+            <input id="schedule-note" placeholder="Ghi chú (VD: Đi muộn 30p...)">
+            <button onclick="addSchedule()">+ Xếp Lịch</button>
+          </div>
+
+          <h4 id="selected-emp-schedule-title" class="section-sub-title"></h4>
+
+          <table>
+            <thead>
+              <tr><th>Ngày làm</th><th>Thứ</th><th>Mã NV</th><th>Tên nhân viên</th><th>Khung giờ</th><th>Giải lao</th><th>Giờ thực tế</th><th>Ghi chú</th><th>Thao tác</th></tr>
+            </thead>
+            <tbody id="admin-schedule-list"></tbody>
+          </table>
+
+          <div id="edit-schedule-box" class="edit-drawer hidden">
+            <h4>✏️ Chỉnh Sửa Giờ Làm: <span id="edit-sch-emp-name"></span></h4>
+            <input type="hidden" id="edit-sch-id">
+            <div class="schedule-controls" style="background:transparent; border:none; padding:0;">
+              <input type="date" id="edit-sch-date">
+              <label class="time-label">Từ <select id="edit-sch-start" class="time-select"></select></label>
+              <label class="time-label">Đến <select id="edit-sch-end" class="time-select"></select></label>
+              <label class="time-label">Nghỉ
+                <select id="edit-sch-break">
+                  <option value="0">0p</option>
+                  <option value="15">15p</option>
+                  <option value="30">30p</option>
+                  <option value="45">45p</option>
+                  <option value="60">60p</option>
+                  <option value="90">90p</option>
+                </select>
+              </label>
+              <input id="edit-sch-note" placeholder="Ghi chú mới...">
+              <button onclick="saveEditSchedule()">Lưu Giờ Mới</button>
+              <button class="btn-secondary" onclick="cancelEditSchedule()">Hủy</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TRANG 3 (ADMIN & HỖ TRỢ QUẢN LÝ): XEM LỊCH ĐÃ XẾP THEO CA & NGÀY -->
+      <div id="tab-view-shifts" class="tab-content hidden">
+        <div class="page-header">
+          <h2>Lịch Làm Việc Theo Ca & Kiểm Soát 28h</h2>
+        </div>
+
+        <div class="box">
+          <div class="day-switcher">
+            <button class="day-btn active" onclick="selectViewOffset(0, this)">Hôm nay</button>
+            <button class="day-btn" onclick="selectViewOffset(1, this)">Ngày mai</button>
+            <button class="day-btn" onclick="selectViewOffset(2, this)">Ngày kia</button>
+            <span class="date-picker-label">Chọn ngày khác:</span>
+            <input type="date" id="view-shift-date" onchange="onCustomViewDateChange()">
+          </div>
+
+          <h4 id="view-shift-title" class="section-sub-title"></h4>
+          <div id="grouped-shifts-container"></div>
+        </div>
+      </div>
+
+      <!-- TRANG 4 (ADMIN): LỊCH SỬ CHẤM CÔNG -->
+      <div id="tab-attendance" class="tab-content hidden">
+        <div class="page-header">
+          <h2>Lịch Sử Chấm Công Toàn Công Ty</h2>
+        </div>
+
+        <div class="box">
+          <table>
+            <thead>
+              <tr><th>Nhân viên</th><th>Giờ vào</th><th>Giờ ra</th><th>Số giờ</th></tr>
+            </thead>
+            <tbody id="admin-log-list"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TRANG 1 (NHÂN VIÊN): CHẤM CÔNG -->
+      <div id="tab-emp-checkin" class="tab-content hidden">
+        <div class="page-header">
+          <h2>Chấm Công & Giờ Làm Cá Nhân</h2>
+        </div>
+
+        <div class="box text-center">
+          <p style="color:#64748b; margin-bottom:6px;">Tổng số giờ làm đã được xếp lịch của bạn</p>
+          <div id="my-total-hours" class="hero-hours">0 giờ</div>
+          <div style="margin-top:18px;">
+            <button class="btn-large" onclick="checkIn(currentUser.employee_id)">✅ Check-in Vào Ca</button>
+            <button class="btn-large btn-warning" onclick="checkOut(currentUser.employee_id)">⏹️ Check-out Tan Ca</button>
+          </div>
+        </div>
+
+        <div class="box">
+          <h3>Lịch Sử Ra / Vào Thực Tế</h3>
+          <table>
+            <thead>
+              <tr><th>Nhân viên</th><th>Giờ vào</th><th>Giờ ra</th><th>Số giờ</th></tr>
+            </thead>
+            <tbody id="emp-log-list"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TRANG 2 (NHÂN VIÊN & QUẢN LÝ): LỊCH LÀM VIỆC CÁ NHÂN -->
+      <div id="tab-emp-schedule" class="tab-content hidden">
+        <div class="page-header">
+          <h2>Lịch Làm Việc Của Tôi</h2>
+        </div>
+
+        <div class="box">
+          <table>
+            <thead>
+              <tr><th>Ngày làm</th><th>Thứ</th><th>Khung giờ</th><th>Số giờ</th><th>Ghi chú</th></tr>
+            </thead>
+            <tbody id="my-schedule-list"></tbody>
+          </table>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

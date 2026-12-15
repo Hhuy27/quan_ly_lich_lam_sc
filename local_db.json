@@ -1,0 +1,430 @@
+{
+  "employees": {
+    "39000": {
+      "id": "39000",
+      "name": "tran van b",
+      "department": "300",
+      "role": "choki"
+    },
+    "30001": {
+      "id": "30001",
+      "name": "tran van hieu",
+      "department": "genten",
+      "role": "choki"
+    },
+    "2425": {
+      "id": "2425",
+      "name": "hoang long",
+      "department": "binhthuong",
+      "role": "choki"
+    },
+    "2222": {
+      "id": "2222",
+      "name": "nguyen thi c",
+      "department": "tang 2",
+      "role": "choki"
+    },
+    "2232": {
+      "id": "2232",
+      "name": "nuyen thi v",
+      "department": "",
+      "role": "choki"
+    },
+    "2221": {
+      "id": "2221",
+      "name": "nguyen thanh a",
+      "department": "",
+      "role": "tanki"
+    },
+    "2555": {
+      "id": "2555",
+      "name": "dang van c",
+      "department": "",
+      "role": "tanki"
+    },
+    "3006": {
+      "id": "3006",
+      "name": "luu thi c",
+      "department": "",
+      "role": "tanki"
+    },
+    "3444": {
+      "id": "3444",
+      "name": "nguyen vnn",
+      "department": "",
+      "role": "tanki"
+    },
+    "4003": {
+      "id": "4003",
+      "name": "hoang van t",
+      "department": "",
+      "role": "tanki"
+    },
+    "3999": {
+      "id": "3999",
+      "name": "nguyen thi h",
+      "department": "",
+      "role": "tanki"
+    },
+    "5555": {
+      "id": "5555",
+      "name": "hoang thi d",
+      "department": "",
+      "role": "choki"
+    },
+    "6666": {
+      "id": "6666",
+      "name": "dinh thi j",
+      "department": "",
+      "role": "choki"
+    },
+    "0111": {
+      "id": "0111",
+      "name": "nguyen thi tuyet mai",
+      "department": "đèn",
+      "role": "Hỗ trợ quản lý"
+    },
+    "2992": {
+      "id": "2992",
+      "name": "Vu le Duc Anh",
+      "department": "kho,den",
+      "role": "Nhân viên"
+    },
+    "2433": {
+      "id": "2433",
+      "name": "tran dinh hoang",
+      "department": "",
+      "role": ""
+    }
+  },
+  "attendance": [],
+  "schedules": [
+    {
+      "id": "04c5f6",
+      "employee_id": "39000",
+      "employee_name": "tran van b",
+      "department": "300",
+      "work_date": "2026-12-08",
+      "start_time": "19:00",
+      "end_time": "23:00",
+      "planned_hours": 4.0,
+      "note": ""
+    },
+    {
+      "id": "765a09",
+      "employee_id": "30001",
+      "employee_name": "tran van hieu",
+      "department": "genten",
+      "work_date": "2026-12-08",
+      "start_time": "16:00",
+      "end_time": "23:00",
+      "planned_hours": 7.0,
+      "note": ""
+    },
+    {
+      "id": "969643",
+      "employee_id": "39000",
+      "employee_name": "tran van b",
+      "department": "300",
+      "work_date": "2026-12-01",
+      "start_time": "16:00",
+      "end_time": "22:00",
+      "planned_hours": 6.0,
+      "note": ""
+    },
+    {
+      "id": "974d87",
+      "employee_id": "39000",
+      "employee_name": "tran van b",
+      "department": "300",
+      "work_date": "2026-12-02",
+      "start_time": "19:00",
+      "end_time": "23:00",
+      "planned_hours": 4.0,
+      "note": ""
+    },
+    {
+      "id": "7a6169",
+      "employee_id": "39000",
+      "employee_name": "tran van b",
+      "department": "300",
+      "work_date": "2026-12-04",
+      "start_time": "16:00",
+      "end_time": "23:00",
+      "planned_hours": 7.0,
+      "note": ""
+    },
+    {
+      "id": "bb30b3",
+      "employee_id": "39000",
+      "employee_name": "tran van b",
+      "department": "300",
+      "work_date": "2026-12-07",
+      "start_time": "19:00",
+      "end_time": "23:00",
+      "planned_hours": 4.0,
+      "note": ""
+    },
+    {
+      "id": "d34763",
+      "employee_id": "39000",
+      "employee_name": "tran van b",
+      "department": "300",
+      "work_date": "2026-12-09",
+      "start_time": "16:00",
+      "end_time": "23:00",
+      "planned_hours": 7.0,
+      "note": ""
+    },
+    {
+      "id": "700973",
+      "employee_id": "2425",
+      "employee_name": "hoang long",
+      "department": "binhthuong",
+      "work_date": "2026-12-08",
+      "start_time": "16:00",
+      "end_time": "21:00",
+      "planned_hours": 5.0,
+      "note": ""
+    },
+    {
+      "id": "908fac",
+      "employee_id": "2232",
+      "employee_name": "nuyen thi v",
+      "department": "",
+      "work_date": "2026-12-08",
+      "start_time": "16:00",
+      "end_time": "21:00",
+      "planned_hours": 5.0,
+      "note": ""
+    },
+    {
+      "id": "bf4b40",
+      "employee_id": "2555",
+      "employee_name": "dang van c",
+      "department": "",
+      "work_date": "2026-12-08",
+      "start_time": "19:00",
+      "end_time": "21:00",
+      "planned_hours": 2.0,
+      "note": ""
+    },
+    {
+      "id": "916e05",
+      "employee_id": "3999",
+      "employee_name": "nguyen thi h",
+      "department": "",
+      "work_date": "2026-12-08",
+      "start_time": "16:00",
+      "end_time": "21:00",
+      "planned_hours": 5.0,
+      "note": ""
+    },
+    {
+      "id": "eba6a9",
+      "employee_id": "3444",
+      "employee_name": "nguyen vnn",
+      "department": "",
+      "work_date": "2026-12-08",
+      "start_time": "16:00",
+      "end_time": "21:00",
+      "planned_hours": 5.0,
+      "note": ""
+    },
+    {
+      "id": "d3f068",
+      "employee_id": "6666",
+      "employee_name": "dinh thi j",
+      "department": "",
+      "work_date": "2026-12-08",
+      "start_time": "16:00",
+      "end_time": "21:00",
+      "planned_hours": 5.0,
+      "note": ""
+    },
+    {
+      "id": "9310c7",
+      "employee_id": "39000",
+      "employee_name": "tran van b",
+      "department": "300",
+      "work_date": "2026-12-09",
+      "start_time": "16:00",
+      "end_time": "21:00",
+      "planned_hours": 5.0,
+      "note": ""
+    },
+    {
+      "id": "d7153a",
+      "employee_id": "2425",
+      "employee_name": "hoang long",
+      "department": "binhthuong",
+      "work_date": "2026-12-09",
+      "start_time": "16:00",
+      "end_time": "21:00",
+      "planned_hours": 5.0,
+      "note": ""
+    },
+    {
+      "id": "437f7e",
+      "employee_id": "2992",
+      "employee_name": "Vu le Duc Anh",
+      "department": "kho,den",
+      "work_date": "2026-12-08",
+      "start_time": "16:00",
+      "end_time": "20:00",
+      "planned_hours": 4.0,
+      "note": "moi chinh sua lai"
+    },
+    {
+      "id": "f42f4a",
+      "employee_id": "2992",
+      "employee_name": "Vu le Duc Anh",
+      "department": "kho,den",
+      "work_date": "2026-12-07",
+      "start_time": "19:00",
+      "end_time": "23:45",
+      "planned_hours": 4.75,
+      "note": ""
+    },
+    {
+      "id": "fede10",
+      "employee_id": "39000",
+      "employee_name": "tran van b",
+      "department": "300",
+      "work_date": "2026-12-05",
+      "start_time": "14:00",
+      "end_time": "22:00",
+      "planned_hours": 8.0,
+      "note": ""
+    },
+    {
+      "id": "89d250",
+      "employee_id": "39000",
+      "employee_name": "tran van b",
+      "department": "300",
+      "work_date": "2026-12-02",
+      "start_time": "16:00",
+      "end_time": "22:00",
+      "planned_hours": 6.0,
+      "note": ""
+    },
+    {
+      "id": "747207",
+      "employee_id": "39000",
+      "employee_name": "tran van b",
+      "department": "300",
+      "work_date": "2026-12-10",
+      "start_time": "16:00",
+      "end_time": "25:00",
+      "planned_hours": 9.0,
+      "note": ""
+    },
+    {
+      "id": "e50977",
+      "employee_id": "30001",
+      "employee_name": "tran van hieu",
+      "department": "genten",
+      "work_date": "2026-12-09",
+      "start_time": "18:00",
+      "end_time": "25:00",
+      "planned_hours": 7.0,
+      "note": ""
+    },
+    {
+      "id": "c73658",
+      "employee_id": "2232",
+      "employee_name": "nuyen thi v",
+      "department": "",
+      "work_date": "2026-12-09",
+      "start_time": "19:00",
+      "end_time": "25:00",
+      "break_minutes": 0,
+      "planned_hours": 6.0,
+      "note": ""
+    },
+    {
+      "id": "379e56",
+      "employee_id": "2433",
+      "employee_name": "tran dinh hoang",
+      "department": "",
+      "work_date": "2026-12-01",
+      "start_time": "16:00",
+      "end_time": "24:30",
+      "break_minutes": 0,
+      "planned_hours": 8.5,
+      "note": ""
+    },
+    {
+      "id": "1a052a",
+      "employee_id": "2433",
+      "employee_name": "tran dinh hoang",
+      "department": "",
+      "work_date": "2026-12-02",
+      "start_time": "16:00",
+      "end_time": "24:45",
+      "break_minutes": 0,
+      "planned_hours": 8.75,
+      "note": ""
+    },
+    {
+      "id": "885037",
+      "employee_id": "2433",
+      "employee_name": "tran dinh hoang",
+      "department": "",
+      "work_date": "2026-12-03",
+      "start_time": "19:00",
+      "end_time": "24:30",
+      "break_minutes": 0,
+      "planned_hours": 5.5,
+      "note": ""
+    },
+    {
+      "id": "95d875",
+      "employee_id": "39000",
+      "employee_name": "tran van b",
+      "department": "300",
+      "work_date": "2026-12-07",
+      "start_time": "16:00",
+      "end_time": "24:45",
+      "break_minutes": 0,
+      "planned_hours": 8.75,
+      "note": ""
+    },
+    {
+      "id": "085b80",
+      "employee_id": "2433",
+      "employee_name": "tran dinh hoang",
+      "department": "",
+      "work_date": "2026-12-08",
+      "start_time": "16:00",
+      "end_time": "24:00",
+      "break_minutes": 0,
+      "planned_hours": 8.0,
+      "note": ""
+    },
+    {
+      "id": "08ddcc",
+      "employee_id": "2433",
+      "employee_name": "tran dinh hoang",
+      "department": "",
+      "work_date": "2026-12-09",
+      "start_time": "16:00",
+      "end_time": "24:30",
+      "break_minutes": 0,
+      "planned_hours": 8.5,
+      "note": ""
+    },
+    {
+      "id": "273996",
+      "employee_id": "3006",
+      "employee_name": "luu thi c",
+      "department": "",
+      "work_date": "2026-12-15",
+      "start_time": "16:00",
+      "end_time": "24:30",
+      "break_minutes": 60,
+      "planned_hours": 7.5,
+      "note": ""
+    }
+  ]
+}
