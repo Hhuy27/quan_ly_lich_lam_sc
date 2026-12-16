@@ -658,3 +658,122 @@ code {
   padding: 0 10px;
   font-size: 12.5px;
 }
+/* === TỐI ƯU GIAO DIỆN ĐIỆN THOẠI (MOBILE RESPONSIVE) === */
+@media (max-width: 768px) {
+  body {
+    overflow-x: hidden;
+  }
+
+  /* Màn hình đăng nhập vừa khít điện thoại */
+  .login-wrapper {
+    padding: 16px;
+  }
+  .login-box {
+    width: 100%;
+    padding: 24px 18px;
+  }
+
+  /* Chuyển bố cục từ chia 2 cột sang xếp dọc gọn gàng */
+  .dashboard-layout {
+    flex-direction: column;
+  }
+
+  /* Thanh menu nằm gọn trên đầu màn hình, nút Đăng Xuất hiện ngay góc trên phải */
+  .sidebar {
+    width: 100%;
+    height: auto;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    padding: 10px 12px;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .sidebar-brand {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+
+  .brand-title {
+    font-size: 16px;
+  }
+  .brand-sub {
+    display: none;
+  }
+
+  .user-profile-card {
+    margin-bottom: 0;
+    padding: 4px 8px;
+    font-size: 12px;
+  }
+
+  .avatar-circle {
+    width: 26px;
+    height: 26px;
+    font-size: 13px;
+  }
+
+  /* Nút Đăng Xuất nằm gọn ngay hàng trên cùng, không bị đẩy xuống cuối trang */
+  .btn-logout {
+    margin-top: 0;
+    width: auto;
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+
+  /* Các tab menu xếp ngang vuốt nhẹ được trên điện thoại */
+  .sidebar-nav {
+    width: 100%;
+    flex-direction: row;
+    overflow-x: auto;
+    gap: 6px;
+    padding-top: 6px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  .nav-btn {
+    white-space: nowrap;
+    padding: 8px 12px;
+    font-size: 13px;
+    flex-shrink: 0;
+  }
+
+  /* Phần nội dung chính vừa vặn chiều ngang điện thoại */
+  .main-content {
+    width: 100%;
+    padding: 14px 12px;
+  }
+
+  .form-grid,
+  .schedule-controls,
+  .search-bar-row {
+    grid-template-columns: 1fr !important;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .schedule-controls input,
+  .schedule-controls select,
+  .schedule-controls button,
+  .search-bar-row input,
+  .search-bar-row button {
+    width: 100% !important;
+  }
+
+  /* Bảng dữ liệu cho phép vuốt ngang mượt bên trong khung */
+  table {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+
+  #grouped-shifts-container {
+    grid-template-columns: 1fr;
+  }
+}
