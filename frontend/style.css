@@ -990,3 +990,55 @@ code {
   }
 }
 
+@media (max-width: 768px) {
+  .sidebar {
+    position: relative !important;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    padding: 12px !important;
+    gap: 10px !important;
+  }
+
+  /* Hàng 1: Tên + chức vụ bên trái, nút Đăng Xuất bên phải */
+  .user-profile-card {
+    order: 1;
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+  }
+  .btn-logout {
+    order: 2;
+    flex: 0 0 auto !important;
+  }
+
+  /* Hàng 2: Toàn bộ các nút menu xuống hàng riêng rộng 100%, chia 2 cột gọn gàng */
+  #admin-nav:not(.hidden),
+  #emp-nav:not(.hidden) {
+    order: 3;
+    width: 100% !important;
+    flex: 0 0 100% !important;
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 8px !important;
+    padding-top: 10px !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.15) !important;
+  }
+
+  /* Giữ nguyên quy tắc ẩn cho các nút không thuộc quyền hạn */
+  .sidebar-nav .nav-btn.hidden {
+    display: none !important;
+  }
+
+  .sidebar-nav .nav-btn:not(.hidden) {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    width: 100% !important;
+    white-space: normal !important;
+    text-align: left !important;
+    padding: 10px 10px !important;
+    font-size: 13px !important;
+    line-height: 1.3 !important;
+  }
+}
