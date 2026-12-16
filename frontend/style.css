@@ -953,3 +953,40 @@ code {
     margin-top: 4px;
   }
 }
+
+  @media (max-width: 768px) {
+  .sidebar-nav {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+  }
+  .nav-btn {
+    width: auto !important;
+    margin: 0 !important;
+    padding: 8px 12px !important;
+  }
+  table {
+    display: block !important;
+    width: 100% !important;
+    overflow-x: auto !important;
+    table-layout: auto !important;
+  }
+  thead, tbody, tr {
+    display: table !important;
+    width: 100% !important;
+    table-layout: auto !important;
+  }
+  th, td {
+    white-space: nowrap !important;
+    min-width: 90px !important;
+    padding: 10px 12px !important;
+  }
+  td button {
+    width: auto !important;
+    min-height: 34px !important;
+    padding: 5px 10px !important;
+    display: inline-block !important;
+  }
+}
+
