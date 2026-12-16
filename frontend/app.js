@@ -1,4 +1,4 @@
-const API_URL = "http://127.0.0.1:8000";
+const API_URL = "https://quan-ly-lich-lam-sc.onrender.com";
 let currentUser = JSON.parse(localStorage.getItem("user")) || null;
 let allEmployeesCache = [];
 let allSchedulesCache = [];
