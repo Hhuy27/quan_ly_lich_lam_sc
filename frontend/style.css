@@ -765,15 +765,4 @@ code {
     width: 100% !important;
   }
 
-  /* Bảng dữ liệu cho phép vuốt ngang mượt bên trong khung */
-  table {
-    display: block;
-    width: 100%;
-    overflow-x: auto;
-    white-space: nowrap;
-  }
 
-  #grouped-shifts-container {
-    grid-template-columns: 1fr;
-  }
-}
