@@ -766,3 +766,190 @@ code {
   }
 
 
+
+
+
+
+/* === GIAO DIỆN MOBILE CHUẨN NHẬT (TO, RÕ, XẾP DỌC DỄ BẤM) === */
+@media (max-width: 768px) {
+  html, body {
+    font-size: 16px;
+    overflow-x: hidden;
+    background: #f1f5f9;
+  }
+
+  /* Màn hình đăng nhập to rõ như app */
+  .login-wrapper {
+    padding: 16px;
+    align-items: flex-start;
+    padding-top: 32px;
+  }
+  .login-box {
+    width: 100%;
+    max-width: 100%;
+    padding: 24px 18px;
+    border-radius: 14px;
+  }
+  .login-box input,
+  .login-box button {
+    font-size: 16px !important; /* Ngăn iPhone/Android tự phóng to khi bấm ô nhập */
+    height: 46px;
+  }
+
+  /* Bỏ chia 2 cột, chuyển toàn bộ sang xếp dọc 1 cột full màn hình */
+  .dashboard-layout {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+  }
+
+  /* Thanh trên cùng: Tên + Chức vụ bên trái, nút Đăng Xuất bên phải */
+  .sidebar {
+    width: 100% !important;
+    min-width: 100% !important;
+    height: auto !important;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  }
+
+  .sidebar-brand {
+    display: none; /* Ẩn logo phụ trên mobile cho gọn diện tích */
+  }
+
+  .user-profile-card {
+    margin: 0;
+    padding: 6px 10px;
+    flex: 1;
+    min-width: 0;
+  }
+  .user-name {
+    font-size: 15px !important;
+  }
+  .role-badge {
+    font-size: 12.5px !important;
+  }
+
+  /* Nút Đăng Xuất gọn gàng ngay góc trên bên phải */
+  .btn-logout {
+    margin: 0 !important;
+    width: auto !important;
+    padding: 8px 12px !important;
+    font-size: 13.5px !important;
+    border-radius: 8px;
+  }
+
+  /* Thanh menu tab dạng nút bấm ngang dễ vuốt & chạm */
+  .sidebar-nav {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    overflow-x: auto;
+    gap: 8px;
+    padding-top: 8px;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .nav-btn {
+    white-space: nowrap;
+    flex-shrink: 0;
+    padding: 10px 14px !important;
+    font-size: 14px !important;
+    border-radius: 8px;
+  }
+
+  /* Khung nội dung chính rộng rãi, chữ to dễ đọc */
+  .main-content {
+    width: 100% !important;
+    margin-left: 0 !important;
+    padding: 14px 12px 30px 12px !important;
+  }
+
+  .page-header h2 {
+    font-size: 19px !important;
+    margin-bottom: 12px;
+  }
+
+  .box {
+    padding: 16px 14px !important;
+    border-radius: 12px;
+    margin-bottom: 14px;
+  }
+
+  .box h3 {
+    font-size: 16px !important;
+  }
+
+  /* Toàn bộ ô nhập liệu và nút bấm full chiều ngang, cao 44px dễ bấm ngón tay */
+  .form-grid,
+  .schedule-controls,
+  .search-bar-row,
+  .day-switcher {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 10px !important;
+  }
+
+  .main-content input,
+  .main-content select,
+  .main-content button {
+    width: 100% !important;
+    font-size: 15.5px !important;
+    min-height: 44px;
+    border-radius: 8px;
+  }
+
+  .time-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 15px;
+    font-weight: 600;
+  }
+  .time-label select,
+  .time-label input {
+    width: 72% !important;
+  }
+
+  /* Bảng dữ liệu chữ to rõ, vuốt ngang mượt trong khung */
+  table {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    white-space: nowrap;
+    font-size: 14.5px !important;
+    border-radius: 8px;
+  }
+  th, td {
+    padding: 11px 12px !important;
+    font-size: 14.5px !important;
+  }
+
+  /* Thẻ ca làm việc xếp 1 cột to rõ */
+  #grouped-shifts-container {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 12px;
+  }
+  .compact-emp-name {
+    font-size: 15.5px !important;
+  }
+  .compact-time-tag {
+    font-size: 14.5px !important;
+    padding: 4px 8px;
+  }
+  .compact-emp-sub {
+    font-size: 13.5px !important;
+    margin-top: 4px;
+  }
+}
